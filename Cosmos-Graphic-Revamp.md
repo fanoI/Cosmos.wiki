@@ -22,7 +22,7 @@ Why is this not simply an enum with the VESA predefined modes? Principally for t
 2. Cosmos is tough to be portable and work on other architectures so using VESA modes would link us improperly to the PC architecture
 
 ## The Screen static class
-This class represents an abstract screen in which the user could define the size (an other way to see the mode) and draw inside of it. This is done on "imitation" of the System.Draw.Graphic and will use some objects that are defined for that for example Point, Color and Rectangle sadly it is impossible to plug it totally as the 
+This class represents an abstract screen in which the user could define the size (an other way to see the mode) and draw inside of it. This is done on "imitation" of the System.Draw.Graphic and will use some objects that are defined for that for example Point, Color and Rectangle sadly it is impossible to plug it totally as the System.Draw.Graphic class presuppose the existence of form in which write but we are at the lower level.
 
 ### List of Properties of the Screen class
 mode: get / set the mode of the video card to _mode_. It throws if the selected _mode_ is not supported by the video card
@@ -43,7 +43,7 @@ defaultGraphicMode: default graphic mode this will change based on the underlyin
 11. void DrawString(String, Font, Brush, Point) draws the specified text string at the specified location with the specified Brush and Font objects. For now Brush will not have effect in the sense that the string will be always completely filled.
 12. void DrawString(String, Font, Brush, PointF) draws the specified text string at the specified location with the specified Brush and Font objects. For now Brush will not have effect in the sense that the string will be always completely filled.
 
-For now more "exotic" methods of the Graphic class will be not implemented (methods to draw polygons, to draw curves, ellipsis...). I see as more critical to implement DrawImage and DrawString the first one depends from the Image class (an abstraction of a bitmap) while the other will depend from Font and Brush while the second could be a generic implementation as already said Font is a more high level concept that maybe is to the OS implementer to decide and not to be enforced by the kernel. Another possibility will be to left this out the Screen class in the end a String could be emulated creating an Image (a bitmap) in memory and drawing that...
+For now more "exotic" methods of the Graphic class will be not implemented (methods to draw polygons, to draw curves, ellipsis...). I see as more critical to implement DrawImage and DrawString the first one depends from the Image class (an abstraction of a bitmap) while the other will depend from Font and Brush while Brush  could be a generic implementation as already said Font is a more high level concept that maybe is to the OS implementer to decide and not to be enforced by the kernel. Another possibility will be to left this method out of the Screen class in the end a String could be emulated creating an Image (a bitmap) in memory and then drawing that...
 
 # From the point of view of the kernel developers
 
@@ -56,8 +56,6 @@ A Video driver will be represented by an abstract class called VideoDriver that 
 4. void drawPixel(Color color, int x, int y): draws a pixel onto the screen at the coordinates _x_, _y_ with the specified _color_
 5. void drawPixel(Color color, float x, float y):draws a pixel onto the screen at the coordinates _x_, _y_ with the specified _color_
 
-A specific driver if has a more faster way to do do this (for example a way to draw a rectangle in hardware) will override the corresponding method.
-
 ### List of Methods implemented by the VideoDriver (with a default maybe slower implementation)
 
 1. void DrawRectangle(Color color, Point start, Int32 width, Int32 height) draws a rectangle specified by a coordinate pair, a width, and a height
@@ -66,12 +64,13 @@ A specific driver if has a more faster way to do do this (for example a way to d
 4. void DrawRectangle(Color color, PointF start, Single width, Single height) draws a rectangle specified by a coordinate pair, a width, and a height
 5. void DrawBitMap(byte[] bitmap) draws the bitmap specified by the array _bitmap_
 
-It is part of the work of the driver that implements VideoDriver to do the needed color conversions if the selected mode requires that (any mode that has no 32 bit color depth will need color conversions), eventual conversions of coordinates and so on.
+A specific driver if has a more faster way to do do these methods (for example a way to draw a rectangle in hardware) will override the corresponding methods.
+
+It is part of the work of the driver that implements VideoDriver to do the needed color conversions if the selected mode requires that (any mode that has no 32 bit color depth will need color conversions) the color conversion will simply select the same color from true color to the mode color depth if this exists it will thow otherwise, doing dithering at this lower level is not the correct thing to do it is expected to be part of the higher level implementation to do this.
 
 The already existing drivers for VGA and Bochs (in VBE mode) should have to be changed to become implementer of the VideoDriver abstract class.
 
 Possible problem: actually seems that VGA driver is always enabled in Cosmos and VBE driver runs on top of it, it is possible to do the correct thing that is to recognize that the Video Card is the Bochs one (SVGALib) and then start the Bochs driver in text mode? I suppose that the VGA ports to do text mode will be existing in any video card...
 
 The VGA driver should be used only in the extreme case that the Video Card has no proprietary driver and VBE is not supported.
-
 
