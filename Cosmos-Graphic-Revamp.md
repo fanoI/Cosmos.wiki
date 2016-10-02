@@ -7,7 +7,12 @@ To be clear this class / classes should permit to draw points, lines and rectang
 The possible color depth that a Mode could support: 4 bit (16 colors), 8 bit (256 colors), 16 bit (65535 colors) and 32 bit.
 
 ## The Mode structure
-This represent a Video mode in the most generic and simply way as the number of line per rows and with a color dept.
+This represent a Video mode in the most generic and simple way: as the number of line per rows and with a color dept.
+
+### List of Properties of the Mode Structure
+1. lines: get / set the number of lines (characters in text mode)
+2. rows:  get / set the number of rows
+3. colorDepth: the colordepth used in this mode
 
 ### List of Methods of the Mode structure
 1. Mode(int line, int rows, Colordepth colordepth): a simple constructor
