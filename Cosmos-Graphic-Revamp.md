@@ -30,8 +30,9 @@ Why is this not simply an enum with the VESA predefined modes? Principally for t
 This class represents an abstract screen in which the user could define the size (an other way to see the mode) and draw inside of it. This is done on "imitation" of the System.Draw.Graphic and will use some objects that are defined for that for example Point, Color and Rectangle sadly it is impossible to plug it totally as the System.Draw.Graphic class presuppose the existence of form in which write but we are at the lower level.
 
 ### List of Properties of the Screen class
-mode: get / set the mode of the video card to _mode_. It throws if the selected _mode_ is not supported by the video card
-defaultGraphicMode: default graphic mode this will change based on the underlying hardware
+
+1. mode: get / set the mode of the video card to _mode_. It throws if the selected _mode_ is not supported by the video card
+2. defaultGraphicMode: default graphic mode this will change based on the underlying hardware
 
 ### List of Methods of the Screen class
 
