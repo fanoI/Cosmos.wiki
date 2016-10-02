@@ -19,7 +19,7 @@ This represent a Video mode in the most generic and simply way as the number of 
 Why is this not simply an enum with the VESA predefined modes? Principally for two motivations:
 
 1. The VESA modes are defined until 1280x1024 and then no more. VESA suggests for VBE3 to query the Graphic card of the list of available modes and then search if the requested mode is valid. This is surely true for proprietary drivers too.
-2. Cosmos is tough to be portable and work on other architecture so use VESA modes would link us improperly to the PC architecture
+2. Cosmos is tough to be portable and work on other architectures so using VESA modes would link us improperly to the PC architecture
 
 ## The Screen static class
 This class represents an abstract screen in which the user could define the size (an other way to see the mode) and draw inside of it. This is done on "imitation" of the System.Draw.Graphic and will use some objects that are defined for that for example Point, Color and Rectangle sadly it is impossible to plug it totally as the 
