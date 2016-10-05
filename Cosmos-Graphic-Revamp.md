@@ -35,7 +35,7 @@ The Canvas is an abstract class that is to implement the Video drivers themselve
 1. mode: get / set the mode of the video card to _mode_. It throws if the selected _mode_ is not supported by the video card
 2. defaultGraphicMode: default graphic mode this will change based on the underlying hardware
 
-### List of Methods of the Screen class
+### List of Methods of the Canvas class
 
 1. List <Mode> getAviableModes() returns the list of modes that the video card supports
 2. Clear(Color color: black) clear the entire Canvas in the specified _color_
@@ -79,30 +79,19 @@ other properties could be added (for example Brush) to change the aspect of the 
 11. void DrawString(String, Font, Brush,int x, int y) draws the specified text string at the specified location with the specified Brush and Font objects. For now Brush will not have effect in the sense that the string will be always completely filled.
 12. void DrawString(String, Font, Brush, float x, float y) draws the specified text string at the specified location with the specified Brush and Font objects. For now Brush will not have effect in the sense that the string will be always completely filled.
 
+### The FullScreenCanvas class
+
+As it is not possible to instantiate directly a Canvas class from the user level (a Canvas in ring Hardware is the driver itself so it has already been instantiated by the kernel) a FullScreenCanvas class is created it hinerits from the abstract Canvas class but it disables the Constuctor (making it private) and has instead a static method GetFullScreenCanvas().
+
+FullScreenCanvas is a simply proxy class that uses the Driver's Canvas instance to phisically draw on the Video Card memory.
+
 # From the point of view of the kernel developers
 
-A Video driver will be represented by an abstract class called VideoDriver that implements some of the methods that are used by the Screen of the ring above in the most simple way (for example to draw a rectangle a for loop of draw pixel is done) leaving as abstract methods that any driver should implement these methods:
+A Video driver will be represented by an instance of a Canvas the difference is that creating a new Instance will initizialize the Video Card and any of the DrawXXX functions will phisically write onto the Video Card memory.
 
-1. List <mode> getVideoModes(): the list of the modes this Video card support
-2. void setVideoMode(Mode mode): set the video card to _mode_ throws if not supported
-3. Mode mode getVideoMode(): get the current video card _mode_
-4. Mode mode getDefaultMode(): returns the default video card graphic mode (for example for the VGA driver it could be 320x240@8 bit colors for VBE 800*600@32 bit colors)
-4. void drawPixel(Color color, int x, int y): draws a pixel onto the screen at the coordinates _x_, _y_ with the specified _color_
-5. void drawPixel(Color color, float x, float y):draws a pixel onto the screen at the coordinates _x_, _y_ with the specified _color_
+It is part of the work of the driver that implements VideoDriver to do the needed color conversions if the selected mode requires that (any mode that has no 32 bit color depth will need color conversions) the color conversion will simply select the same color from true color to the mode color depth color if this exists it will thow otherwise. Doing dithering at this lower level is not the correct thing to do: it is expected to be part of the higher level implementation to do this.
 
-### List of Methods implemented by the VideoDriver (with a default maybe slower implementation)
-
-1. void DrawRectangle(Color color, Point start, Int32 width, Int32 height) draws a rectangle specified by a coordinate pair, a width, and a height
-2. void DrawLine(Color color, Point start, Point end) draws a line at the coordinates specified by _start_ and _end_ with the specified _color_
-3. void DrawLine(Color color, PointF start, PointF end) draws a line at the coordinates specified by _start_ and _end_ with the specified _color_
-4. void DrawRectangle(Color color, PointF start, Single width, Single height) draws a rectangle specified by a coordinate pair, a width, and a height
-5. void DrawBitMap(byte[] bitmap) draws the bitmap specified by the array _bitmap_
-
-A specific driver if has a more faster way to do do these methods (for example a way to draw a rectangle in hardware) will override the corresponding methods.
-
-It is part of the work of the driver that implements VideoDriver to do the needed color conversions if the selected mode requires that (any mode that has no 32 bit color depth will need color conversions) the color conversion will simply select the same color from true color to the mode color depth if this exists it will thow otherwise, doing dithering at this lower level is not the correct thing to do it is expected to be part of the higher level implementation to do this.
-
-The already existing drivers for VGA and Bochs (in VBE mode) should have to be changed to become implementer of the VideoDriver abstract class.
+The already existing drivers for VGA and Bochs (in VBE mode) should have to be changed to become implementer of the Canvas abstract class.
 
 Possible problem: actually seems that VGA driver is always enabled in Cosmos and VBE driver runs on top of it, it is possible to do the correct thing that is to recognize that the Video Card is the Bochs one (SVGALib) and then start the Bochs driver in text mode? I suppose that the VGA ports to do text mode will be existing in any video card...
 
