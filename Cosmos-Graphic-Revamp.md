@@ -26,7 +26,7 @@ Why is this not simply an enum with the VESA predefined modes? Principally for t
 1. The VESA modes are defined until 1280x1024 and then no more. VESA suggests for VBE3 to query the Graphic card of the list of available modes and then search if the requested mode is valid. This is surely true for proprietary drivers too.
 2. Cosmos is tough to be portable and work on other architectures so using VESA modes would link us improperly to the PC architecture
 
-## The Canvas static class
+## The Canvas class
 This class represents an abstract canvas in which the user could define the size (an other way to see the mode) and draw inside of it. This is done on "imitation" of the System.Draw.Graphic and will use some objects that are defined for that as for example Color, Pen (conceptually the implementation is different) sadly it is impossible to plug it totally as the System.Draw.Graphic class presuppose the existence of form in which write but we are at the lower level.
 The Canvas is an abstract class that is to implement the Video drivers themselves and more higher level Canvas (for example Windows will be Canvas, sub-windows will be Canvas, Remote Desktop will be Canvas and so on...).
 
@@ -107,4 +107,3 @@ The already existing drivers for VGA and Bochs (in VBE mode) should have to be c
 Possible problem: actually seems that VGA driver is always enabled in Cosmos and VBE driver runs on top of it, it is possible to do the correct thing that is to recognize that the Video Card is the Bochs one (SVGALib) and then start the Bochs driver in text mode? I suppose that the VGA ports to do text mode will be existing in any video card...
 
 The VGA driver should be used only in the extreme case that the Video Card has no proprietary driver and VBE is not supported.
-
