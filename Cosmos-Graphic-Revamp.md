@@ -8,9 +8,9 @@ The possible color depth that a Mode could support: 4 bit (16 colors), 8 bit (25
 
 ### List of members of Colordepth enum
 
-* ColorDepht4: 16 colors
-* ColorDepht8: 256 colors
-* ColorDepht16: 65535 colors
+* ColorDepth4: 16 colors
+* ColorDepth8: 256 colors
+* ColorDepth16: 65535 colors
 * ColorDepth24: 16 Millions of colors
 * ColorDepth32: 16 Millions of colors + transparency
 
