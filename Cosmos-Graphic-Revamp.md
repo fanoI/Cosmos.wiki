@@ -18,12 +18,12 @@ The possible color depth that a Mode could support: 4 bit (16 colors), 8 bit (25
 This represent a Video mode in the most generic and simple way: as the number of line per rows and a color dept.
 
 ### List of Properties of the Mode Structure
-1. lines: get / set the number of lines (characters in text mode)
+1. columns: get / set the number of lines (characters in text mode)
 2. rows:  get / set the number of rows
 3. colordepth: the color depth used in this mode
 
 ### List of Methods of the Mode structure
-1. Mode(int line, int rows, Colordepth colordepth): a simple constructor
+1. Mode(int columns, int rows, Colordepth colordepth): a simple constructor
 2. ToString() convert a Mode in its string representation
 3. Operator== it will be important for VBE3 to have the possibility to check if a Mode is equal to another
 4. Operator!= required if "==" is implemented
